@@ -1,0 +1,38 @@
+export const buildServices = [
+  {
+    slug: 'web-development', title: 'Web Development', category: 'Web Development',
+    headline: 'Web development for your business.',
+    description: 'Our Coimbatore web development team builds responsive business websites, web applications and customer portals around your audience, content and business workflows.',
+    technologies: ['React', 'Next.js', 'Node.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Vercel'],
+    capabilities: ['Business websites & redesigns', 'Customer portals & dashboards', 'Booking and e-commerce experiences', 'Payments, CRM and API connections'],
+    benefits: 'Responsive layouts, technical SEO, performance optimisation and manageable content, with support beyond launch.',
+    process: [['Discover', 'Understand your audience and business goals.'], ['Plan & design', 'Map the pages, features and customer journey.'], ['Build', 'Develop the interface and required integrations.'], ['Test & launch', 'Check devices, performance and functionality before deployment.']],
+  },
+  {
+    slug: 'software-development', title: 'Software Development', category: 'Software Development',
+    headline: 'Custom software. Connected workflows.',
+    description: 'HYNOX develops custom business software in Coimbatore, connecting ERP, CRM, inventory and reporting with the processes your team uses every day.',
+    technologies: ['Python', 'Django', 'PostgreSQL', 'Docker', 'AWS', 'GraphQL', 'React'],
+    capabilities: ['ERP and CRM systems', 'Inventory and business reporting', 'Role-based admin dashboards', 'Workflow automation & integrations'],
+    benefits: 'Clear user permissions, secure data handling and useful reporting, with migration and team training planned around your needs.',
+    process: [['Understand', 'Review existing workflows and bottlenecks.'], ['Architect', 'Define data structures, permissions and screens.'], ['Develop & validate', 'Build modules and check security and user workflows.'], ['Roll out', 'Deploy, migrate agreed data and help your team get started.']],
+  },
+  {
+    slug: 'app-development', title: 'App Development', category: 'App Development',
+    headline: 'Mobile apps built for real tasks.',
+    description: 'Our mobile app development team plans interfaces around customer and business tasks. The JP Interiors app brings quotations and business management into a practical mobile workflow.',
+    technologies: [],
+    capabilities: ['Business and customer applications', 'Quotations and operational workflows', 'Connected accounts and business data', 'Mobile interfaces designed around key tasks'],
+    benefits: 'We agree the platform, framework and integrations after understanding your users and requirements.',
+    process: [['Scope', 'Define users, platforms and essential tasks.'], ['Prototype', 'Plan navigation and review key screens.'], ['Develop', 'Connect the interface to agreed business workflows.'], ['Release', 'Validate the experience and prepare the release together.']],
+  },
+  {
+    slug: 'shopify-development', title: 'Shopify Development', category: 'Shopify Development',
+    headline: 'Shopify stores built for your brand.',
+    description: 'Shopify development for retail and clothing brands, delivered by our Coimbatore team. We connect store design, product collections, payments and shipping into a mobile-friendly shopping experience.',
+    technologies: ['Shopify', 'Razorpay', 'Shiprocket', 'Shopify Flow', 'Microsoft Clarity'],
+    capabilities: ['Store setup & theme customisation', 'Product collections & store migration', 'Payment and shipping integrations', 'Wholesale features & marketing connections'],
+    benefits: 'Mobile-friendly shopping, search-ready product pages, order updates and tracking, with training for the team managing your store.',
+    process: [['Blueprint', 'Review products, customers and store requirements.'], ['Design', 'Shape browsing, product pages and checkout journeys.'], ['Connect', 'Configure collections, payments and delivery tools.'], ['Launch', 'Test orders and transactions before opening the store.']],
+  },
+] as const
