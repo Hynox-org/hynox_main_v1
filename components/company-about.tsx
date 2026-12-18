@@ -12,6 +12,8 @@ function Heading({ children, note }: { children: React.ReactNode; note?: React.R
   return <div className="company-heading"><h2>{children}</h2>{note && <p>{note}</p>}</div>
 }
 
+const showTeamSection = false
+
 const team = [
   ['Sample profile 01', 'Founder & Strategy'],
   ['Sample profile 02', 'Creative Direction'],
@@ -65,11 +67,13 @@ export default function CompanyAbout() {
       <div className="company-values-list">{[['Technology & creativity under one roof', 'We bring software development and brand-building together for connected solutions.'], ['Business-first thinking', 'We understand the challenge before choosing the technology or creative direction.'], ['Practical execution', 'Ideas matter when they are thoughtfully planned, built, and delivered.'], ['Built for evolution', 'We create solutions that can improve as your business develops.']].map(([title, text], index) => <article key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight size={19} aria-hidden="true" /></article>)}</div>
     </section>
 
-    <section className="company-section company-team">
-      <Label left="07 — THE PEOPLE BEHIND HYNOX" right="ONE TEAM, MANY PERSPECTIVES" />
-      <Heading note="Meet the people bringing thoughtful technology and creative ideas to life.">Good work is<br /><span>made together.</span></Heading>
-      <div className="company-team-grid">{team.map(([name, role], index) => <article key={name}><div className="company-team-photo"><Image src={mediaUrl(`/company-reference/team-0${index + 1}.jpg`)} alt={`Illustrative sample portrait for ${role}`} width={616} height={720} sizes="(max-width:620px) 44vw, 27vw" /><span>SAMPLE PROFILE</span></div><div className="company-team-caption"><h3>{name}</h3><span>{role}</span></div></article>)}</div>
-      <p className="company-team-note">Demo names and AI-generated sample portraits from the reference — replace with real team details and photos.</p>
-    </section>
+    {showTeamSection && (
+      <section className="company-section company-team">
+        <Label left="07 — THE PEOPLE BEHIND HYNOX" right="ONE TEAM, MANY PERSPECTIVES" />
+        <Heading note="Meet the people bringing thoughtful technology and creative ideas to life.">Good work is<br /><span>made together.</span></Heading>
+        <div className="company-team-grid">{team.map(([name, role], index) => <article key={name}><div className="company-team-photo"><Image src={mediaUrl(`/company-reference/team-0${index + 1}.jpg`)} alt={`Illustrative sample portrait for ${role}`} width={616} height={720} sizes="(max-width:620px) 44vw, 27vw" /><span>SAMPLE PROFILE</span></div><div className="company-team-caption"><h3>{name}</h3><span>{role}</span></div></article>)}</div>
+        <p className="company-team-note">Demo names and AI-generated sample portraits from the reference — replace with real team details and photos.</p>
+      </section>
+    )}
   </div>
 }
