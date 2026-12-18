@@ -99,6 +99,8 @@ export async function sendBrevoEmail(input: BrevoEmailInput): Promise<BrevoSendR
   })
 
   if (!response.ok) {
+    const errorBody = await response.text().catch(() => '')
+    console.error('Brevo API error:', response.status, errorBody)
     return {
       ok: false,
       status: 502,
@@ -108,6 +110,7 @@ export async function sendBrevoEmail(input: BrevoEmailInput): Promise<BrevoSendR
 
   const result = (await response.json()) as { messageId?: string }
   if (!result.messageId) {
+    console.error('Brevo API missing messageId:', result)
     return {
       ok: false,
       status: 502,
