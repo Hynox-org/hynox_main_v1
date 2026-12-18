@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { roles } from '@/lib/careers'
+import { COUNTRY_DIAL_CODES } from '@/lib/contact-options'
 import './careers.css'
 
 export default function CareerApplication({ initialRole }: { initialRole: string }) {
@@ -37,7 +38,7 @@ export default function CareerApplication({ initialRole }: { initialRole: string
       <label className="application-wide">Role you&apos;re applying for *<select name="role" value={role} onChange={event => setRole(event.target.value)} required><option value="" disabled>Select a role</option>{roles.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}</select></label>
       <label>Full name *<input name="name" autoComplete="name" placeholder="Your full name" required maxLength={100} pattern=".*\S.*" /></label>
       <label>Email *<input name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} /></label>
-      <label className="application-wide">Phone number *<div className="application-phone"><select name="country" aria-label="Country calling code" defaultValue="+91"><option value="+91">India +91</option><option value="+1">US +1</option><option value="+44">UK +44</option><option value="+971">UAE +971</option><option value="+65">SG +65</option></select><input name="phone" aria-label="Phone number" type="tel" autoComplete="tel-national" placeholder="Your phone number" required pattern="[0-9 ()+\-]{7,20}" maxLength={20} /></div></label>
+      <label className="application-wide">Phone number *<div className="application-phone"><select name="country" aria-label="Country calling code" defaultValue="+91">{COUNTRY_DIAL_CODES.map(item => <option key={item.code} value={item.code}>{item.fullLabel}</option>)}</select><input name="phone" aria-label="Phone number" type="tel" autoComplete="tel-national" placeholder="Your phone number" required pattern="[0-9 ()+\-]{7,20}" maxLength={20} /></div></label>
       <label className="application-wide">Resume / CV *<input name="resume" type="file" accept=".pdf,.doc,.docx" required onChange={() => setError('')} /><span className="application-help">PDF, DOC or DOCX · maximum 4 MB</span></label>
       <label className="application-wide">Portfolio / LinkedIn (optional)<input name="portfolio" type="url" placeholder="https://" maxLength={1000} /></label>
       <label className="application-wide">Cover letter (optional)<textarea name="coverLetter" rows={4} placeholder="Tell us about your experience and interest in this role." maxLength={5000} /></label>
