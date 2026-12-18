@@ -58,7 +58,8 @@
 .application-form button { justify-self:start;border:0;font:inherit;font-size:14px;cursor:pointer; }
 .application-form button:disabled { opacity:.6;cursor:wait; }
 .application-error { padding:14px 18px;margin-bottom:18px;border:1px solid #b4231866;border-radius:6px;color:#b42318;font-size:14px;line-height:1.6; }
-.application-status:not(:empty) { padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--muted);color:var(--accent);margin-bottom:20px;font-size:16px; }
+.application-status:not(:empty) { padding:20px;border:1px solid var(--accent);border-radius:8px;background:var(--muted);color:var(--accent);margin-bottom:20px;font-size:16px;line-height:1.6; }
+.application-status a { color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px; }
 @media(max-width:620px) { .career-detail,.career-application { padding:24px 6vw 36px; } .application-form { grid-template-columns:1fr;padding:18px;gap:18px; } .application-phone { grid-template-columns:110px minmax(0,1fr);gap:8px; } .career-facts { grid-template-columns:1fr;gap:14px; } }
 
 .careers .career-type { font-size:12px;padding:6px 10px; }

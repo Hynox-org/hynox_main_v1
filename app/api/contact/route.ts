@@ -2,11 +2,11 @@ import {
   ALLOWED_COUNTRY_CODES,
   EMAIL_REGEX,
   PHONE_REGEX,
-  escapeHtml,
   isValidOrigin,
   sendBrevoEmail,
 } from '@/lib/brevo'
 import { CONTACT_SERVICES } from '@/lib/contact-options'
+import { buildContactEmail } from '@/lib/email-templates'
 
 export const runtime = 'nodejs'
 const fail = (error: string, status = 400) => Response.json({ error }, { status })
@@ -45,34 +45,17 @@ export async function POST(request: Request) {
       return fail('Please enter a project message (up to 3000 characters).')
     }
 
-    const textContent = [
-      `Service: ${service}`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${country} ${phone}`,
-      '',
-      'Message:',
+    const emailContent = buildContactEmail({
+      name,
+      email,
+      phone: `${country} ${phone}`,
+      service,
       message,
-    ].join('\n')
-
-    const htmlContent = `
-      <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#111;">
-        <h2 style="margin:0 0 12px;">New Project Enquiry — ${escapeHtml(service)}</h2>
-        <p style="margin:4px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p style="margin:4px 0;"><strong>Phone:</strong> ${escapeHtml(`${country} ${phone}`)}</p>
-        <p style="margin:4px 0;"><strong>Service:</strong> ${escapeHtml(service)}</p>
-        <hr style="margin:16px 0;border:0;border-top:1px solid #d9dad6;" />
-        <p style="margin:0 0 6px;"><strong>Message:</strong></p>
-        <p style="margin:0;white-space:pre-wrap;">${escapeHtml(message)}</p>
-      </div>
-    `.trim()
+    })
 
     const result = await sendBrevoEmail({
-      subject: `Enquiry: ${service} — ${name}`,
+      ...emailContent,
       replyTo: { email, name },
-      textContent,
-      htmlContent,
     })
 
     if (!result.ok) {

@@ -30,6 +30,7 @@
 .contact-send-note a { color:var(--accent);text-decoration:underline;text-underline-offset:3px; }
 .contact-form-error:not(:empty) { padding:12px 16px;margin-bottom:16px;border:1px solid #b4231866;border-radius:8px;color:#b42318;font-size:13px;line-height:1.5; }
 .contact-form-status:not(:empty) { padding:14px 16px;margin-bottom:16px;border:1px solid var(--accent);border-radius:8px;background:var(--muted);color:var(--accent);font-size:14px;line-height:1.5; }
+.contact-form-status a { color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px; }
 @media(max-width:760px) { .contact-page { padding:32px 6vw 48px; } .contact-page-grid { grid-template-columns:1fr;gap:40px; } .contact-map { height:300px;border-radius:12px; } .contact-info-cards { margin-top:22px;gap:12px; } .contact-info-card { padding:20px; } }
 
 @media(min-width:761px) {

@@ -3,7 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { roles } from '@/lib/careers'
-import { COUNTRY_DIAL_CODES } from '@/lib/contact-options'
+import { COUNTRY_DIAL_CODES, redirectToWhatsApp } from '@/lib/contact-options'
 import './careers.css'
 
 export default function CareerApplication({ initialRole }: { initialRole: string }) {
@@ -11,7 +11,34 @@ export default function CareerApplication({ initialRole }: { initialRole: string
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState('')
+  const [resumeName, setResumeName] = useState('')
   const statusRef = useRef<HTMLDivElement>(null)
+
+  function formatWhatsAppApplication(data: FormData, attachedResumeName: string): string {
+    const selectedRole = roles.find(item => item.slug === String(data.get('role') ?? ''))?.title || String(data.get('role') ?? '')
+    const name = String(data.get('name') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const country = String(data.get('country') ?? '+91')
+    const phone = String(data.get('phone') ?? '').trim()
+    const portfolio = String(data.get('portfolio') ?? '').trim()
+    const coverLetter = String(data.get('coverLetter') ?? '').trim()
+
+    return [
+      'Hi HYNOX,',
+      '',
+      `Applying for: ${selectedRole}`,
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${country} ${phone}`,
+      portfolio ? `Portfolio: ${portfolio}` : '',
+      coverLetter ? `\nCover Letter:\n${coverLetter}` : '',
+      `\n(Please attach your resume "${attachedResumeName}" in this WhatsApp chat.)`,
+    ]
+      .filter(Boolean)
+      .join('\n')
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (pending) return
@@ -21,19 +48,50 @@ export default function CareerApplication({ initialRole }: { initialRole: string
     if (!(resume instanceof File) || !resume.size) { setError('Please attach your resume.'); return }
     if (resume.size > 4 * 1024 * 1024) { setError('Your resume must be 4 MB or smaller.'); return }
     if (!/\.(pdf|doc|docx)$/i.test(resume.name)) { setError('Upload a PDF, DOC or DOCX resume.'); return }
-    setPending(true); setError('')
+    setPending(true); setError(''); setWhatsappFallbackUrl('')
     try {
       const response = await fetch('/api/careers/apply', { method: 'POST', body: data })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'Unable to send your application. Please try again.')
+      const result = (await response.json().catch(() => ({}))) as { error?: string }
+      if (!response.ok) {
+        if (response.status >= 500) {
+          setResumeName(resume.name)
+          setWhatsappFallbackUrl(redirectToWhatsApp(formatWhatsAppApplication(data, resume.name)))
+          return
+        }
+        throw new Error(result.error || 'Unable to send your application. Please try again.')
+      }
       setSuccess(true); form.reset()
-    } catch (err) { setError(err instanceof Error ? err.message : 'Unable to connect. Please try again.') }
-    finally { setPending(false); requestAnimationFrame(() => statusRef.current?.focus()) }
+    } catch (err) {
+      if (err instanceof Error && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
+        setError(err.message)
+      } else {
+        setResumeName(resume.name)
+        setWhatsappFallbackUrl(redirectToWhatsApp(formatWhatsAppApplication(data, resume.name)))
+      }
+    } finally {
+      setPending(false)
+      requestAnimationFrame(() => statusRef.current?.focus())
+    }
   }
   return <section className="career-application">
     <Link className="career-back" href={role ? `/careers/${role}` : '/careers'}>Back to {role ? 'role details' : 'all openings'}</Link>
     <header><span className="eyebrow">YOUR NEXT CHAPTER</span><h1>Apply to HYNOX</h1><p>Tell us about yourself and attach your resume.</p></header>
-    <div ref={statusRef} tabIndex={-1} role={error ? 'alert' : 'status'} className={error ? 'application-error' : 'application-status'}>{error || (success ? 'Application sent. Thank you for your interest in HYNOX.' : '')}</div>
+    <div ref={statusRef} tabIndex={-1} role={error ? 'alert' : 'status'} className={error ? 'application-error' : 'application-status'}>
+      {error ||
+        (whatsappFallbackUrl ? (
+          <>
+            Email delivery is temporarily unavailable, so we opened WhatsApp with your application details. Please attach your resume ({resumeName}) in the chat.{' '}
+            <a href={whatsappFallbackUrl} target="_blank" rel="noreferrer">
+              Open WhatsApp
+            </a>
+            .
+          </>
+        ) : success ? (
+          'Application sent. Thank you for your interest in HYNOX.'
+        ) : (
+          ''
+        ))}
+    </div>
     {success ? <Link className="career-back" href="/careers">Browse all openings</Link> : <form className="application-form" onSubmit={submit}>
       <label className="application-wide">Role you&apos;re applying for *<select name="role" value={role} onChange={event => setRole(event.target.value)} required><option value="" disabled>Select a role</option>{roles.map(item => <option key={item.slug} value={item.slug}>{item.title}</option>)}</select></label>
       <label>Full name *<input name="name" autoComplete="name" placeholder="Your full name" required maxLength={100} pattern=".*\S.*" /></label>

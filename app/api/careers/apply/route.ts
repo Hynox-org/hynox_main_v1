@@ -3,10 +3,10 @@ import {
   ALLOWED_COUNTRY_CODES,
   EMAIL_REGEX,
   PHONE_REGEX,
-  escapeHtml,
   isValidOrigin,
   sendBrevoEmail,
 } from '@/lib/brevo'
+import { buildCareerApplicationEmail } from '@/lib/email-templates'
 
 export const runtime = 'nodejs'
 const fail = (error: string, status = 400) => Response.json({ error }, { status })
@@ -69,37 +69,24 @@ export async function POST(request: Request) {
     }
 
     const ext = resume.name.split('.').pop()?.toLowerCase() || 'pdf'
+    const safeApplicant = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'candidate'
+    const resumeFilename = `${safeApplicant}-resume.${ext}`
     const base64Resume = Buffer.from(await resume.arrayBuffer()).toString('base64')
-    const textContent = [
-      `Role: ${role.title}`,
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${country} ${phone}`,
-      `Portfolio: ${portfolio || 'Not provided'}`,
-      '',
-      'Cover letter:',
-      coverLetter || 'Not provided',
-    ].join('\n')
 
-    const htmlContent = `
-      <div style="font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:#111;">
-        <h2 style="margin:0 0 12px;">New Career Application: ${escapeHtml(role.title)}</h2>
-        <p style="margin:4px 0;"><strong>Name:</strong> ${escapeHtml(name)}</p>
-        <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <p style="margin:4px 0;"><strong>Phone:</strong> ${escapeHtml(`${country} ${phone}`)}</p>
-        <p style="margin:4px 0;"><strong>Portfolio:</strong> ${portfolio ? escapeHtml(portfolio) : 'Not provided'}</p>
-        <hr style="margin:16px 0;border:0;border-top:1px solid #d9dad6;" />
-        <p style="margin:0 0 6px;"><strong>Cover letter:</strong></p>
-        <p style="margin:0;white-space:pre-wrap;">${escapeHtml(coverLetter || 'Not provided')}</p>
-      </div>
-    `.trim()
+    const emailContent = buildCareerApplicationEmail({
+      roleTitle: role.title,
+      name,
+      email,
+      phone: `${country} ${phone}`,
+      portfolio,
+      coverLetter,
+      resumeFilename,
+    })
 
     const result = await sendBrevoEmail({
-      subject: `Application: ${role.title} — ${name}`,
+      ...emailContent,
       replyTo: { email, name },
-      textContent,
-      htmlContent,
-      attachments: [{ name: `resume.${ext}`, content: base64Resume }],
+      attachments: [{ name: resumeFilename, content: base64Resume }],
     })
 
     if (!result.ok) {

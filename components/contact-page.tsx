@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react'
 import { ChevronDown, Mail, MapPin, Phone } from 'lucide-react'
-import { CONTACT_SERVICES, COUNTRY_DIAL_CODES } from '@/lib/contact-options'
+import { CONTACT_SERVICES, COUNTRY_DIAL_CODES, redirectToWhatsApp } from '@/lib/contact-options'
 import './contact-page.css'
 
 const address = '3rd Floor, Sri Govindaraj Tower, 38/4, Father Randy St, R.S. Puram, Coimbatore, Tamil Nadu 641002'
@@ -11,7 +11,19 @@ export default function ContactPage() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState('')
   const statusRef = useRef<HTMLDivElement>(null)
+
+  function formatWhatsAppEnquiry(payload: {
+    name: string
+    email: string
+    country: string
+    phone: string
+    service: string
+    message: string
+  }): string {
+    return `Hi HYNOX,\n\nName: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.country} ${payload.phone}\nService: ${payload.service || 'Not specified'}\n\n${payload.message}`
+  }
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -31,6 +43,7 @@ export default function ContactPage() {
     setPending(true)
     setError('')
     setSuccess(false)
+    setWhatsappFallbackUrl('')
 
     try {
       const response = await fetch('/api/contact', {
@@ -38,14 +51,22 @@ export default function ContactPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
-      const result = (await response.json()) as { error?: string; success?: boolean }
+      const result = (await response.json().catch(() => ({}))) as { error?: string; success?: boolean }
       if (!response.ok) {
+        if (response.status >= 500) {
+          setWhatsappFallbackUrl(redirectToWhatsApp(formatWhatsAppEnquiry(payload)))
+          return
+        }
         throw new Error(result.error || 'Unable to send your message. Please try again.')
       }
       setSuccess(true)
       form.reset()
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to connect. Please try again.')
+      if (err instanceof Error && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)) {
+        setError(err.message)
+      } else {
+        setWhatsappFallbackUrl(redirectToWhatsApp(formatWhatsAppEnquiry(payload)))
+      }
     } finally {
       setPending(false)
       requestAnimationFrame(() => statusRef.current?.focus())
@@ -71,7 +92,20 @@ export default function ContactPage() {
           role={error ? 'alert' : 'status'}
           className={error ? 'contact-form-error' : 'contact-form-status'}
         >
-          {error || (success ? 'Message sent. Our team will get back to you shortly.' : '')}
+          {error ||
+            (whatsappFallbackUrl ? (
+              <>
+                Email delivery is temporarily unavailable, so we redirected your enquiry to WhatsApp.{' '}
+                <a href={whatsappFallbackUrl} target="_blank" rel="noreferrer">
+                  Open WhatsApp
+                </a>
+                .
+              </>
+            ) : success ? (
+              'Message sent. Our team will get back to you shortly.'
+            ) : (
+              ''
+            ))}
         </div>
         <form className="contact-enquiry-form" onSubmit={sendMessage}>
           <label htmlFor="contact-name">Full Name <span>*</span></label>
