@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs'
-import { readdir, readFile, stat, unlink } from 'node:fs/promises'
+import { readdir, readFile, rm, stat, unlink } from 'node:fs/promises'
 import { extname, join, relative, resolve } from 'node:path'
 
 const DEFAULT_STAGING_DIR =
@@ -71,6 +71,7 @@ function parseArgs(argv) {
   let dir = DEFAULT_STAGING_DIR
   let dryRun = false
   let cleanPublic = false
+  let cleanImages = false
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--dir' && argv[i + 1]) {
       dir = resolve(argv[++i])
@@ -78,9 +79,11 @@ function parseArgs(argv) {
       dryRun = true
     } else if (argv[i] === '--clean-public') {
       cleanPublic = true
+    } else if (argv[i] === '--clean-images') {
+      cleanImages = true
     }
   }
-  return { dir, dryRun, cleanPublic }
+  return { dir, dryRun, cleanPublic, cleanImages }
 }
 
 async function walkFiles(rootDir) {
@@ -126,7 +129,7 @@ async function uploadObject({ supabaseUrl, serviceRoleKey, bucket, objectPath, f
 
 async function main() {
   await loadEnvLocal()
-  const { dir, dryRun, cleanPublic } = parseArgs(process.argv.slice(2))
+  const { dir, dryRun, cleanPublic, cleanImages } = parseArgs(process.argv.slice(2))
 
   const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://cyfiomuqbmgdoajjlxkx.supabase.co').replace(/\/+$/, '')
   const bucket = process.env.SUPABASE_BUCKET || 'hynox_main'
@@ -190,6 +193,21 @@ async function main() {
       }
     }
     console.log(`Cleaned ${removed} migrated files from public/.`)
+  }
+
+  if (!dryRun && cleanImages) {
+    for (const dirName of ['images', 'case-studies']) {
+      const targetDir = resolve(process.cwd(), 'public', dirName)
+      if (existsSync(targetDir)) {
+        await rm(targetDir, { recursive: true, force: true })
+        console.log(`Removed public/${dirName}/.`)
+      }
+    }
+    const heroFile = resolve(process.cwd(), 'public', 'performance-marketing-hero.png')
+    if (existsSync(heroFile)) {
+      await unlink(heroFile)
+      console.log('Removed public/performance-marketing-hero.png.')
+    }
   }
 }
 

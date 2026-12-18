@@ -1,3 +1,5 @@
+import { mediaUrl } from '@/lib/media'
+
 const clients = [
   ['SugarStar', 'sugarstar_logo.jpg'], ['West', 'West_logo.png'], ['Aharraa', 'aharraa_logo.jpg'],
   ['Teerex', 'teerex_logo.jpg'], ['Kyto', 'kyto_logo.jpg'], ['NSK', 'nsk_logo.jpg'],
@@ -15,7 +17,7 @@ export default function ClientLogos() {
       <div className="hero-logo-track">
         {[0, 1].map(copy => <div className="hero-logo-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
           {clients.map(([name, image], index) => <div className="hero-client-logo" key={name}>
-            <div className="hero-client-logo-box"><img src={`https://www.hynox.in/images/${image}`} alt={copy === 0 ? `${name} logo` : ''} width={90} height={90} /></div>
+            <div className="hero-client-logo-box"><img src={mediaUrl(`/images/${image}`)} alt={copy === 0 ? `${name} logo` : ''} width={90} height={90} /></div>
             <span className="hero-client-name">{name}</span>
             <span className="hero-client-category">{categories[index]}</span>
           </div>)}

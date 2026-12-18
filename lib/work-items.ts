@@ -11,7 +11,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Shopify Development"
     ],
-    "image": "https://www.hynox.in/images/sugarstar_web.jpeg",
+    "image": mediaUrl('/images/sugarstar_web.jpeg'),
     "kind": "image"
   },
   {
@@ -31,7 +31,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "https://www.hynox.in/images/JpWeb_works.png",
+    "image": mediaUrl('/images/JpWeb_works.png'),
     "kind": "image"
   },
   {
@@ -74,7 +74,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Software Development"
     ],
-    "image": "https://www.hynox.in/images/kores_web.png",
+    "image": mediaUrl('/images/kores_web.png'),
     "kind": "image",
     "caseSlug": "kores"
   },
@@ -85,7 +85,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Shopify Development"
     ],
-    "image": "https://www.hynox.in/images/kido_care_web.jpg",
+    "image": mediaUrl('/images/kido_care_web.jpg'),
     "kind": "image",
     "caseSlug": "kido-care"
   },
@@ -96,7 +96,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Software Development"
     ],
-    "image": "https://www.hynox.in/images/sun_holidays_web.png",
+    "image": mediaUrl('/images/sun_holidays_web.png'),
     "kind": "image",
     "caseSlug": "sun-holidays"
   },
@@ -107,7 +107,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "https://www.hynox.in/images/livinza_web.png",
+    "image": mediaUrl('/images/livinza_web.png'),
     "kind": "image",
     "caseSlug": "livinza"
   },
@@ -118,7 +118,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "https://www.hynox.in/images/teerex_web.png",
+    "image": mediaUrl('/images/teerex_web.png'),
     "kind": "image"
   },
   {
@@ -128,7 +128,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "https://www.hynox.in/images/malika-garments_web.jpg",
+    "image": mediaUrl('/images/malika-garments_web.jpg'),
     "kind": "image"
   },
   {
@@ -254,7 +254,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Social Media Marketing"
     ],
-    "image": "https://www.hynox.in/performance-marketing-hero.png",
+    "image": mediaUrl('/performance-marketing-hero.png'),
     "kind": "image"
   }
 ]
