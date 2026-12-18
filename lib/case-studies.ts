@@ -1,3 +1,5 @@
+import { mediaUrl } from '@/lib/media'
+
 export const caseCategories = ["Ecommerce", "ERP & Automation", "App Development", "Marketing"]
 
 export const caseStudies = [
@@ -47,7 +49,7 @@ export const caseStudies = [
     "category": "ERP & Automation",
     "title": "Connecting an interior business in one platform",
     "summary": "A shared system for leads, quotations, site updates and customer communication.",
-    "image": "/JpApp_works.png",
+    "image": mediaUrl('/JpApp_works.jpg'),
     "industry": "Interior Design & Construction",
     "location": "Tamil Nadu, India",
     "services": "Custom ERP, lead management, worker and customer portals",
@@ -87,7 +89,7 @@ export const caseStudies = [
     "category": "App Development",
     "title": "Bringing a clothing brand to an international market",
     "summary": "Connecting founders in Finland, production in Tirupur and a UK audience.",
-    "image": "/graaps_web.png",
+    "image": mediaUrl('/graaps_web.png'),
     "industry": "Fashion & Global eCommerce",
     "location": "Finland · Tirupur · United Kingdom",
     "services": "Brand identity, sourcing, production coordination, UK market entry",

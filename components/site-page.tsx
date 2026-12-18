@@ -12,6 +12,7 @@ import BlogPage from '@/components/blog-page'
 import CaseStudiesPage from '@/components/case-studies-page'
 import ClientLogos from '@/components/client-logos'
 import SiteFooter from '@/components/site-footer'
+import { mediaUrl } from '@/lib/media'
 import { ArrowDown, ArrowUpRight, Menu, X, Play } from 'lucide-react'
 
 const buildServices = [
@@ -28,10 +29,10 @@ const growServices = [
   ['04', 'Photo & film', 'Architectural photography, brand videography and promotional films.'],
 ]
 const projects = [
-  { name: 'Graaps UK', category: 'Shopify · E-commerce Development', image: '/graaps_web.png', width: 2940, height: 1678, alt: 'Graaps fashion e-commerce website developed by HYNOX' },
-  { name: 'JP Interiors App', category: 'Mobile App · Custom Software', image: '/JpApp_works.png', width: 3840, height: 2160, alt: 'JP Interiors mobile application for quotations and business management' },
-  { name: 'Aharraa', category: 'Business Website · Web Development', image: '/aharraa_web.png', width: 1901, height: 859, alt: 'Aharraa food business website developed by HYNOX' },
-  { name: 'Team 3 Associates', category: 'Business Website · Web Development', image: '/team3_web.png', width: 1355, height: 685, alt: 'Team 3 Associates website developed by HYNOX' },
+  { name: 'Graaps UK', category: 'Shopify · E-commerce Development', image: mediaUrl('/graaps_web.png'), width: 2940, height: 1678, alt: 'Graaps fashion e-commerce website developed by HYNOX' },
+  { name: 'JP Interiors App', category: 'Mobile App · Custom Software', image: mediaUrl('/JpApp_works.jpg'), width: 1920, height: 1080, alt: 'JP Interiors mobile application for quotations and business management' },
+  { name: 'Aharraa', category: 'Business Website · Web Development', image: mediaUrl('/aharraa_web.png'), width: 1901, height: 859, alt: 'Aharraa food business website developed by HYNOX' },
+  { name: 'Team 3 Associates', category: 'Business Website · Web Development', image: mediaUrl('/team3_web.png'), width: 1355, height: 685, alt: 'Team 3 Associates website developed by HYNOX' },
 ]
 
 function ServiceList({ title, intro, items, id }: { title: string; intro: string; items: string[][]; id: string }) {
@@ -131,7 +132,7 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     </section>}
     {(view === 'legal' || view === 'service-detail') && children}
     {(view === 'home') && <>
-    <section className="hero" id="top"><div className="hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PARTNER</span><span>BASED IN INDIA · WORKING EVERYWHERE</span></div><div className="hero-copy"><h1>Building brands.<br /><span>Developing technology.</span></h1><div className="hero-aside"><p>HYNOX is a software development and branding company in Coimbatore, creating websites, mobile apps, brand identities, photography and video content.</p><a className="text-link" href="/branding">Explore our digital services <ArrowUpRight size={16} /></a></div></div><ClientLogos /></section><section className="home-showreel" aria-label="HYNOX brand showcase"><div ref={heroRevealRef} className="hero-image"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/media-previews/hero%20section-video.jpg" aria-label="HYNOX brand showcase"><source src="/hero%20section-video.mp4" type="video/mp4" /></video><div className="hero-image-caption"><span>DESIGN WITH INTENT.</span><span>TECHNOLOGY WITH PURPOSE.</span></div><a href="/branding" className="scroll-cue" aria-label="Explore branding"><ArrowUpRight size={17} /></a></div><div className="hero-bottom"><span>ONE PARTNER. TWO CAPABILITIES.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+    <section className="hero" id="top"><div className="hero-topline"><span><i className="status-dot" /> INDEPENDENT DIGITAL PARTNER</span><span>BASED IN INDIA · WORKING EVERYWHERE</span></div><div className="hero-copy"><h1>Building brands.<br /><span>Developing technology.</span></h1><div className="hero-aside"><p>HYNOX is a software development and branding company in Coimbatore, creating websites, mobile apps, brand identities, photography and video content.</p><a className="text-link" href="/branding">Explore our digital services <ArrowUpRight size={16} /></a></div></div><ClientLogos /></section><section className="home-showreel" aria-label="HYNOX brand showcase"><div ref={heroRevealRef} className="hero-image"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster={mediaUrl('/media-previews/hero-section-video.jpg')} aria-label="HYNOX brand showcase"><source src={mediaUrl('/hero-section-video.mp4')} type="video/mp4" /></video><div className="hero-image-caption"><span>DESIGN WITH INTENT.</span><span>TECHNOLOGY WITH PURPOSE.</span></div><a href="/branding" className="scroll-cue" aria-label="Explore branding"><ArrowUpRight size={17} /></a></div><div className="hero-bottom"><span>ONE PARTNER. TWO CAPABILITIES.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
     </>}
     {(view === 'home' || view === 'services') && <>
     <section className="services" id="services"><div className="section-heading"><span className="eyebrow">WHAT WE DO / 01—02</span><h2>Made to work.<br /><em>Made to matter.</em></h2><p>Web development, software engineering and creative branding from one Coimbatore team, built around your business goals.</p></div><ServiceList title="Build" intro="Practical technology, thoughtfully made." items={buildServices} id="build"/><ServiceList title="Grow" intro="Distinctive brands with room to grow." items={growServices} id="grow"/></section>
@@ -151,16 +152,16 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     {(view === 'home') && <>
     <section className="story" id="client-review" aria-labelledby="client-review-title">
       <div className="story-visual">
-        <video ref={reviewVideoRef} id="review-video" poster="/media-previews/review-video.jpg" className="story-video" playsInline webkit-playsinline="true" preload="metadata" onClick={toggleReviewPlayback} onError={() => setReviewPlaybackError(true)} onPlay={() => setReviewPlaying(true)} onPause={() => setReviewPlaying(false)} onEnded={() => setReviewPlaying(false)} aria-label="Client review by Prabhakar S from Team 3 Associates" aria-describedby="client-review-description">
-          <source src="/review-video.mp4#t=0.1" type="video/mp4" />
-          Your browser does not support embedded video. <a href="/review-video.mp4">Watch the Team 3 Associates client review.</a>
+        <video ref={reviewVideoRef} id="review-video" poster={mediaUrl('/media-previews/review-video.jpg')} className="story-video" playsInline webkit-playsinline="true" preload="metadata" onClick={toggleReviewPlayback} onError={() => setReviewPlaybackError(true)} onPlay={() => setReviewPlaying(true)} onPause={() => setReviewPlaying(false)} onEnded={() => setReviewPlaying(false)} aria-label="Client review by Prabhakar S from Team 3 Associates" aria-describedby="client-review-description">
+          <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
+          Your browser does not support embedded video. <a href={mediaUrl('/review-video.mp4')}>Watch the Team 3 Associates client review.</a>
         </video>
         <button hidden={reviewPlaybackError || reviewPlaying} className="review-playback" type="button" onClick={toggleReviewPlayback} aria-controls="review-video" aria-label={reviewPlaying ? 'Pause client review' : 'Play client review'}>
           <Play size={24} fill="currentColor" aria-hidden="true" />
         </button>
       </div>
       <div className="story-copy">
-        {reviewPlaybackError && <p role="status">Having trouble playing? <a href="/review-video.mp4" target="_blank" rel="noreferrer">Open the review video</a>.</p>}
+        {reviewPlaybackError && <p role="status">Having trouble playing? <a href={mediaUrl('/review-video.mp4')} target="_blank" rel="noreferrer">Open the review video</a>.</p>}
         <span className="eyebrow">CLIENT REVIEW / Team 3 Associates</span>
         <h2 id="client-review-title">A website built.<br />A partnership growing.</h2>
         <p className="story-person">Prabhakar S <span>Team 3 Associates</span></p>
@@ -185,8 +186,8 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     <SiteFooter />
     </main>
     {floatingReviewVisible && <aside className="floating-review" aria-label="Team 3 Associates client review">
-      <video ref={floatingVideoRef} id="floating-review-video" poster="/media-previews/review-video.jpg" className="floating-review-video" playsInline preload="metadata" aria-label="Prabhakar S client review">
-        <source src="/review-video.mp4#t=0.1" type="video/mp4" />
+      <video ref={floatingVideoRef} id="floating-review-video" poster={mediaUrl('/media-previews/review-video.jpg')} className="floating-review-video" playsInline preload="metadata" aria-label="Prabhakar S client review">
+        <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
       </video>
       <button className="floating-review-toggle" type="button" onClick={openFloatingReview} aria-haspopup="dialog" aria-label="Open client review video">
         <Play size={18} fill="currentColor" aria-hidden="true" />
@@ -196,8 +197,8 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     </aside>}
     <dialog ref={reviewDialogRef} className="review-dialog" aria-label="Team 3 Associates client review" onClose={() => { popupVideoRef.current?.pause(); document.body.style.overflow = '' }} onClick={event => { if (event.target === event.currentTarget) closeFloatingReview() }}>
       <div className="review-dialog-player">
-        <video ref={popupVideoRef} id="popup-review-video" poster="/media-previews/review-video.jpg" onClick={togglePopupPlayback} playsInline preload="none" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team 3 Associates reviews HYNOX">
-          <source src="/review-video.mp4#t=0.1" type="video/mp4" />
+        <video ref={popupVideoRef} id="popup-review-video" poster={mediaUrl('/media-previews/review-video.jpg')} onClick={togglePopupPlayback} playsInline preload="none" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team 3 Associates reviews HYNOX">
+          <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
         </video>
         <button hidden={popupPlaying} className="review-playback" type="button" onClick={togglePopupPlayback} aria-controls="popup-review-video" aria-label={popupPlaying ? 'Pause review' : 'Play review'}>
           <Play size={24} fill="currentColor" aria-hidden="true" />

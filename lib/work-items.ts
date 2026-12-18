@@ -1,3 +1,5 @@
+import { mediaUrl } from '@/lib/media'
+
 export type WorkItem = { id: string; title: string; group: string; categories: string[]; image: string; kind: 'image' | 'video'; src?: string; caseSlug?: string }
 export const technologyCategories = ['Web Development', 'Shopify Development', 'App Development', 'Software Development']
 export const creativeCategories = ['Branding', 'Architectural Photography', 'Videography', 'Social Media Marketing']
@@ -19,7 +21,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "/team3_web.png",
+    "image": mediaUrl('/team3_web.png'),
     "kind": "image"
   },
   {
@@ -40,7 +42,7 @@ export const workItems: WorkItem[] = [
       "App Development",
       "Software Development"
     ],
-    "image": "/JpApp_works.png",
+    "image": mediaUrl('/JpApp_works.jpg'),
     "kind": "image",
     "caseSlug": "jp-aluminium-interior"
   },
@@ -51,7 +53,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Shopify Development"
     ],
-    "image": "/graaps_web.png",
+    "image": mediaUrl('/graaps_web.png'),
     "kind": "image",
     "caseSlug": "graaps"
   },
@@ -62,7 +64,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Web Development"
     ],
-    "image": "/aharraa_web.png",
+    "image": mediaUrl('/aharraa_web.png'),
     "kind": "image"
   },
   {
@@ -136,7 +138,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Branding"
     ],
-    "image": "/team3_web.png",
+    "image": mediaUrl('/team3_web.png'),
     "kind": "image"
   },
   {
@@ -146,7 +148,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Architectural Photography"
     ],
-    "image": "/img1.png",
+    "image": mediaUrl('/img1.jpg'),
     "kind": "image"
   },
   {
@@ -156,7 +158,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Architectural Photography"
     ],
-    "image": "/img2.jpg",
+    "image": mediaUrl('/img2.jpg'),
     "kind": "image"
   },
   {
@@ -166,7 +168,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Architectural Photography"
     ],
-    "image": "/img3.jpg",
+    "image": mediaUrl('/img3.jpg'),
     "kind": "image"
   },
   {
@@ -176,7 +178,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Architectural Photography"
     ],
-    "image": "/img4.png",
+    "image": mediaUrl('/img4.jpg'),
     "kind": "image"
   },
   {
@@ -186,7 +188,7 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Architectural Photography"
     ],
-    "image": "/img5.png",
+    "image": mediaUrl('/img5.jpg'),
     "kind": "image"
   },
   {
@@ -196,9 +198,9 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Videography"
     ],
-    "image": "/media-previews/product%20photography.jpg",
+    "image": mediaUrl('/media-previews/product-photography.jpg'),
     "kind": "video",
-    "src": "/product%20photography.mp4"
+    "src": mediaUrl('/product-photography.mp4')
   },
   {
     "id": "creative-7",
@@ -207,9 +209,9 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Videography"
     ],
-    "image": "/media-previews/Temple%20city.jpg",
+    "image": mediaUrl('/media-previews/temple-city.jpg'),
     "kind": "video",
-    "src": "/Temple%20city.mp4"
+    "src": mediaUrl('/temple-city.mp4')
   },
   {
     "id": "creative-8",
@@ -218,9 +220,9 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Videography"
     ],
-    "image": "/media-previews/promotional%20video1.jpg",
+    "image": mediaUrl('/media-previews/promotional-video1.jpg'),
     "kind": "video",
-    "src": "/promotional%20video1.mp4"
+    "src": mediaUrl('/promotional-video1.mp4')
   },
   {
     "id": "creative-9",
@@ -229,9 +231,9 @@ export const workItems: WorkItem[] = [
     "categories": [
       "Videography"
     ],
-    "image": "/media-previews/promotional%20video2.jpg",
+    "image": mediaUrl('/media-previews/promotional-video2.jpg'),
     "kind": "video",
-    "src": "/promotional%20video2.mp4"
+    "src": mediaUrl('/promotional-video2.mp4')
   },
   {
     "id": "creative-10",
@@ -241,9 +243,9 @@ export const workItems: WorkItem[] = [
       "Social Media Marketing",
       "Videography"
     ],
-    "image": "/media-previews/Reel.jpg",
+    "image": mediaUrl('/media-previews/reel.jpg'),
     "kind": "video",
-    "src": "/Reel.mp4"
+    "src": mediaUrl('/reel.mp4')
   },
   {
     "id": "creative-12",

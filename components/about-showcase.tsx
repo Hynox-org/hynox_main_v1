@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Plus, Minus, X, Play, Pause } from 'lucide-react'
+import { mediaUrl } from '@/lib/media'
 import './about-showcase.css'
 
 const services = [
@@ -23,12 +24,15 @@ function Heading({ children, note }: { children: React.ReactNode; note?: React.R
 }
 
 function SamplePhoto({ image, alt, className = '', onClick }: { image: string; alt: string; className?: string; onClick?: () => void }) {
-  const picture = <Image src={image.startsWith('/') ? image : `/about-reference/${image}.jpg`} alt={alt} fill sizes="(max-width:620px) 88vw, 48vw" />
+  const src = mediaUrl(image.startsWith('/') ? image : `/about-reference/${image}.jpg`)
+  const picture = <Image src={src} alt={alt} fill sizes="(max-width:620px) 88vw, 48vw" />
   return onClick ? <button type="button" className={`about-sample ${className}`} onClick={onClick} aria-label={`Preview ${alt.toLowerCase()}`}>{picture}</button> : <div className={`about-sample ${className}`}>{picture}</div>
 }
 
 function ShowcaseVideo({ src, label, className = '' }: { src: string; label: string; className?: string }) {
-  const poster = `/media-previews/${src.slice(1).replace(/\.mp4$/i, '.jpg')}`
+  const cleanPath = src.replace(/^\/+/, '')
+  const poster = mediaUrl(`/media-previews/${cleanPath.replace(/\.mp4$/i, '.jpg')}`)
+  const videoSrc = mediaUrl(src)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbnailRef = useRef<HTMLVideoElement>(null)
   const filmRef = useRef<HTMLVideoElement>(null)
@@ -62,13 +66,13 @@ function ShowcaseVideo({ src, label, className = '' }: { src: string; label: str
 
   return <>
     <button type="button" className={`about-sample about-video ${className}`} onClick={openFilm} aria-label={`Open ${label} in a larger player`}>
-      <video ref={thumbnailRef} src={src} poster={poster} autoPlay muted loop playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
+      <video ref={thumbnailRef} src={videoSrc} poster={poster} autoPlay muted loop playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
       <span className="about-video-control"><Play size={25} fill="currentColor" /></span>
     </button>
     <dialog ref={dialogRef} className="about-film-dialog" aria-label={label} onClick={event => { if (event.target === event.currentTarget) closeFilm() }} onClose={() => { filmRef.current?.pause(); void thumbnailRef.current?.play().catch(() => {}) }}>
       <button type="button" className="about-film-close" aria-label="Close video" onClick={closeFilm}><X size={24} /></button>
       <div className="about-film-frame" style={{ aspectRatio: ratio, width: `min(90vw, ${82 * ratio}dvh, 1200px)` }}>
-        <video ref={filmRef} src={src} poster={poster} muted playsInline preload="none" onVolumeChange={keepSilent} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+        <video ref={filmRef} src={videoSrc} poster={poster} muted playsInline preload="none" onVolumeChange={keepSilent} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
         <button type="button" className="about-film-toggle" onClick={toggleFilm} aria-label={playing ? `Pause ${label}` : `Play ${label}`}><span className="about-video-control">{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}</span></button>
       </div>
     </dialog>
@@ -85,7 +89,7 @@ export default function AboutShowcase() {
       <Topline left="HYNOX / BRANDING & CREATIVE" right="COIMBATORE, INDIA" />
       <h1>Make your brand<br />impossible to <em>ignore.</em></h1>
       <div className="about-hero-bottom"><p>A branding company in Coimbatore creating brand identities,<br />social media content, photography and videography.</p><div><Link href="/contact" className="about-solid-link">Start a project <ArrowUpRight size={16} /></Link><a href="#about-capabilities">Explore our services <ArrowDown size={16} /></a></div></div>
-      <div className="about-brand-image"><Image src="/about-reference/brand-flatlay.jpg" alt="Black and green brand stationery, a bottle and a lemon on a sunlit stone surface" width={2140} height={1040} sizes="90vw" priority /></div>
+      <div className="about-brand-image"><Image src={mediaUrl('/about-reference/brand-flatlay.jpg')} alt="Black and green brand stationery, a bottle and a lemon on a sunlit stone surface" width={2140} height={1040} sizes="90vw" priority /></div>
       <a className="about-scroll" href="#about-perspective">SCROLL TO EXPLORE <ArrowDown size={14} /></a>
     </section>
 
@@ -118,12 +122,12 @@ export default function AboutShowcase() {
       <Topline left="04 / VISUAL STORIES" right="PHOTOGRAPHY & MOTION" />
       <Heading note={<>Photography, moving images, and the<br />moments in between.</>}>Visual stories.<br /><em>Creative work.</em></Heading>
       <div className="about-story-grid">
-        <div className="about-story-wide"><SamplePhoto image="/img1.png" alt="Illuminated residence and landscaped garden at night" /><ShowcaseVideo src="/promotional%20video1.mp4" label="Promotional video one" /></div>
-        <ShowcaseVideo src="/product%20photography.mp4" label="Product photography" className="about-story-tall" />
+        <div className="about-story-wide"><SamplePhoto image="/img1.jpg" alt="Illuminated residence and landscaped garden at night" /><ShowcaseVideo src="/promotional-video1.mp4" label="Promotional video one" /></div>
+        <ShowcaseVideo src="/product-photography.mp4" label="Product photography" className="about-story-tall" />
         <SamplePhoto image="/img3.jpg" alt="Modern glass-fronted commercial building" className="about-story-tall about-story-rotated" />
-        <div className="about-story-wide"><SamplePhoto image="/img4.png" alt="Traditional courtyard with stone pillars and timber ceiling" /><ShowcaseVideo src="/promotional%20video2.mp4" label="Promotional video two" /></div>
-        <ShowcaseVideo src="/Reel.mp4" label="Brand reel" className="about-story-tall" />
-        <SamplePhoto image="/img5.png" alt="Illuminated commercial building at night" className="about-story-tall" />
+        <div className="about-story-wide"><SamplePhoto image="/img4.jpg" alt="Traditional courtyard with stone pillars and timber ceiling" /><ShowcaseVideo src="/promotional-video2.mp4" label="Promotional video two" /></div>
+        <ShowcaseVideo src="/reel.mp4" label="Brand reel" className="about-story-tall" />
+        <SamplePhoto image="/img5.jpg" alt="Illuminated commercial building at night" className="about-story-tall" />
       </div>
       <p className="about-note">Architectural photography, promotional films, and creative reels by HYNOX.</p>
     </section>
@@ -131,7 +135,7 @@ export default function AboutShowcase() {
     <section className="about-block about-client-work">
       <Topline left="05 / SELECTED CLIENT WORK" right="FEATURED PROJECT" />
       <Heading note={<span className="about-client-name">Team 3 Associates<em>Temple City</em></span>}>Selected<br /><em>client work.</em></Heading>
-      <div className="about-client-grid"><div><SamplePhoto image="/media-previews/Temple%20city.jpg" alt="Temple City project film still" className="about-client-architecture" /></div><div><ShowcaseVideo src="/Temple%20city.mp4" label="Temple City project film for Team 3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for Team 3 Associates.</p></div></div>
+      <div className="about-client-grid"><div><SamplePhoto image="/media-previews/temple-city.jpg" alt="Temple City project film still" className="about-client-architecture" /></div><div><ShowcaseVideo src="/temple-city.mp4" label="Temple City project film for Team 3 Associates" className="about-client-production" /><p className="about-client-services">BRANDING · PHOTOGRAPHY · VIDEOGRAPHY · CREATIVE PRODUCTION</p><p>Temple City — a project film for Team 3 Associates.</p></div></div>
     </section>
 
     <section className="about-block about-partners">

@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, ArrowRight } from 'lucide-react'
+import { mediaUrl } from '@/lib/media'
 import './company-about.css'
 
 function Label({ left, right }: { left: string; right: string }) {
@@ -67,7 +68,7 @@ export default function CompanyAbout() {
     <section className="company-section company-team">
       <Label left="07 — THE PEOPLE BEHIND HYNOX" right="ONE TEAM, MANY PERSPECTIVES" />
       <Heading note="Meet the people bringing thoughtful technology and creative ideas to life.">Good work is<br /><span>made together.</span></Heading>
-      <div className="company-team-grid">{team.map(([name, role], index) => <article key={name}><div className="company-team-photo"><Image src={`/company-reference/team-0${index + 1}.jpg`} alt={`Illustrative sample portrait for ${role}`} width={616} height={720} sizes="(max-width:620px) 44vw, 27vw" /><span>SAMPLE PROFILE</span></div><div className="company-team-caption"><h3>{name}</h3><span>{role}</span></div></article>)}</div>
+      <div className="company-team-grid">{team.map(([name, role], index) => <article key={name}><div className="company-team-photo"><Image src={mediaUrl(`/company-reference/team-0${index + 1}.jpg`)} alt={`Illustrative sample portrait for ${role}`} width={616} height={720} sizes="(max-width:620px) 44vw, 27vw" /><span>SAMPLE PROFILE</span></div><div className="company-team-caption"><h3>{name}</h3><span>{role}</span></div></article>)}</div>
       <p className="company-team-note">Demo names and AI-generated sample portraits from the reference — replace with real team details and photos.</p>
     </section>
   </div>
