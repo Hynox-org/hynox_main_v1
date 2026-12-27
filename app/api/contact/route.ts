@@ -2,11 +2,12 @@ import {
   ALLOWED_COUNTRY_CODES,
   EMAIL_REGEX,
   PHONE_REGEX,
+  getInboxEmail,
   isValidOrigin,
   sendBrevoEmail,
 } from '@/lib/brevo'
 import { CONTACT_SERVICES } from '@/lib/contact-options'
-import { buildContactEmail } from '@/lib/email-templates'
+import { buildContactConfirmationEmail, buildContactEmail } from '@/lib/email-templates'
 
 export const runtime = 'nodejs'
 const fail = (error: string, status = 400) => Response.json({ error }, { status })
@@ -54,12 +55,38 @@ export async function POST(request: Request) {
     })
 
     const result = await sendBrevoEmail({
-      ...emailContent,
+      subject: emailContent.subject,
+      textContent: emailContent.textContent,
+      htmlContent: emailContent.htmlContent,
       replyTo: { email, name },
     })
 
     if (!result.ok) {
       return fail(result.error, result.status)
+    }
+
+    const inboxEmail = getInboxEmail()
+    const confirmationEmail = buildContactConfirmationEmail({
+      refId: emailContent.refId,
+      name,
+      email,
+      phone: `${country} ${phone}`,
+      service,
+      message,
+      inboxEmail,
+    })
+
+    const confirmationResult = await sendBrevoEmail({
+      to: [{ email, name }],
+      ...confirmationEmail,
+      replyTo: { email: inboxEmail, name: 'HYNOX' },
+    }).catch(err => {
+      console.error('Contact confirmation email error:', err)
+      return null
+    })
+
+    if (confirmationResult && !confirmationResult.ok) {
+      console.error('Contact confirmation email failed:', confirmationResult.status, confirmationResult.error)
     }
 
     return Response.json({ success: true })

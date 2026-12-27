@@ -3,10 +3,11 @@ import {
   ALLOWED_COUNTRY_CODES,
   EMAIL_REGEX,
   PHONE_REGEX,
+  getInboxEmail,
   isValidOrigin,
   sendBrevoEmail,
 } from '@/lib/brevo'
-import { buildCareerApplicationEmail } from '@/lib/email-templates'
+import { buildCareerApplicationEmail, buildCareerConfirmationEmail } from '@/lib/email-templates'
 
 export const runtime = 'nodejs'
 const fail = (error: string, status = 400) => Response.json({ error }, { status })
@@ -84,13 +85,41 @@ export async function POST(request: Request) {
     })
 
     const result = await sendBrevoEmail({
-      ...emailContent,
+      subject: emailContent.subject,
+      textContent: emailContent.textContent,
+      htmlContent: emailContent.htmlContent,
       replyTo: { email, name },
       attachments: [{ name: resumeFilename, content: base64Resume }],
     })
 
     if (!result.ok) {
       return fail(result.error, result.status)
+    }
+
+    const inboxEmail = getInboxEmail()
+    const confirmationEmail = buildCareerConfirmationEmail({
+      refId: emailContent.refId,
+      roleTitle: role.title,
+      name,
+      email,
+      phone: `${country} ${phone}`,
+      portfolio,
+      coverLetter,
+      resumeFilename,
+      inboxEmail,
+    })
+
+    const confirmationResult = await sendBrevoEmail({
+      to: [{ email, name }],
+      ...confirmationEmail,
+      replyTo: { email: inboxEmail, name: 'HYNOX' },
+    }).catch(err => {
+      console.error('Career confirmation email error:', err)
+      return null
+    })
+
+    if (confirmationResult && !confirmationResult.ok) {
+      console.error('Career confirmation email failed:', confirmationResult.status, confirmationResult.error)
     }
 
     return Response.json({ success: true })

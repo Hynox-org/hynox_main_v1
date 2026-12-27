@@ -11,12 +11,18 @@ export type BrevoAttachment = {
 }
 
 export type BrevoEmailInput = {
+  to?: { email: string; name?: string }[]
   subject: string
   textContent: string
   htmlContent: string
   replyTo?: { email: string; name?: string }
   attachments?: BrevoAttachment[]
   fallbackContactEmail?: string
+}
+
+/** Returns the configured HYNOX inbox email address. */
+export function getInboxEmail(): string {
+  return process.env.BREVO_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL
 }
 
 export type BrevoSendResult =
@@ -52,7 +58,8 @@ export async function sendBrevoEmail(input: BrevoEmailInput): Promise<BrevoSendR
   const apiKey = process.env.BREVO_API_KEY?.trim()
   const rawSender = (process.env.BREVO_SENDER_EMAIL || process.env.CAREERS_FROM_EMAIL || '').trim()
   const senderName = process.env.BREVO_SENDER_NAME?.trim() || 'HYNOX'
-  const toEmail = process.env.BREVO_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL
+  const toEmail = getInboxEmail()
+  const recipients = input.to?.length ? input.to : [{ email: toEmail, name: 'HYNOX' }]
   const fallbackContact = input.fallbackContactEmail || toEmail
 
   if (!apiKey || !rawSender) {
@@ -74,7 +81,7 @@ export async function sendBrevoEmail(input: BrevoEmailInput): Promise<BrevoSendR
 
   const payload: Record<string, unknown> = {
     sender,
-    to: [{ email: toEmail, name: 'HYNOX' }],
+    to: recipients,
     subject: input.subject,
     textContent: input.textContent,
     htmlContent: input.htmlContent,
