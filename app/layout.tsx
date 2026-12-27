@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { mediaOrigin } from '@/lib/media'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -37,8 +38,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const origin = mediaOrigin()
   return (
     <html lang="en">
+      <head>
+        {origin && <link rel="preconnect" href={origin} />}
+        {origin && <link rel="dns-prefetch" href={origin} />}
+      </head>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

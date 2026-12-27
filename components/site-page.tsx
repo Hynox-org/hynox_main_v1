@@ -83,16 +83,16 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
   const reviewVideoRef = useRef<HTMLVideoElement>(null)
   const [reviewPlaying, setReviewPlaying] = useState(false)
   const [reviewPlaybackError, setReviewPlaybackError] = useState(false)
-  const floatingVideoRef = useRef<HTMLVideoElement>(null)
   const [floatingReviewVisible, setFloatingReviewVisible] = useState(true)
   const reviewDialogRef = useRef<HTMLDialogElement>(null)
   const popupVideoRef = useRef<HTMLVideoElement>(null)
+  const [reviewDialogOpen, setReviewDialogOpen] = useState(false)
   const [popupPlaying, setPopupPlaying] = useState(false)
-  async function openFloatingReview() {
+  function openFloatingReview() {
     reviewVideoRef.current?.pause()
+    setReviewDialogOpen(true)
     reviewDialogRef.current?.showModal()
     document.body.style.overflow = 'hidden'
-    try { await popupVideoRef.current?.play() } catch { setPopupPlaying(false) }
   }
   function closeFloatingReview() {
     reviewDialogRef.current?.close()
@@ -108,7 +108,6 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     const video = reviewVideoRef.current
     if (!video) return
     if (video.paused) {
-      floatingVideoRef.current?.pause()
       setReviewPlaybackError(false)
       try {
         await video.play()
@@ -153,7 +152,7 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     <section className="story" id="client-review" aria-labelledby="client-review-title">
       <div className="story-visual">
         <video ref={reviewVideoRef} id="review-video" poster={mediaUrl('/media-previews/review-video.jpg')} className="story-video" playsInline webkit-playsinline="true" preload="metadata" onClick={toggleReviewPlayback} onError={() => setReviewPlaybackError(true)} onPlay={() => setReviewPlaying(true)} onPause={() => setReviewPlaying(false)} onEnded={() => setReviewPlaying(false)} aria-label="Client review by Prabhakar S from Team 3 Associates" aria-describedby="client-review-description">
-          <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
+          <source src={mediaUrl('/review-video.mp4')} type="video/mp4" />
           Your browser does not support embedded video. <a href={mediaUrl('/review-video.mp4')}>Watch the Team 3 Associates client review.</a>
         </video>
         <button hidden={reviewPlaybackError || reviewPlaying} className="review-playback" type="button" onClick={toggleReviewPlayback} aria-controls="review-video" aria-label={reviewPlaying ? 'Pause client review' : 'Play client review'}>
@@ -186,25 +185,23 @@ export default function SitePage({ view = 'home', children }: { view?: SiteView;
     <SiteFooter />
     </main>
     {floatingReviewVisible && <aside className="floating-review" aria-label="Team 3 Associates client review">
-      <video ref={floatingVideoRef} id="floating-review-video" poster={mediaUrl('/media-previews/review-video.jpg')} className="floating-review-video" playsInline preload="metadata" aria-label="Prabhakar S client review">
-        <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
-      </video>
+      <Image src={mediaUrl('/media-previews/review-video.jpg')} alt="Prabhakar S client review" width={120} height={174} sizes="120px" loading="eager" className="floating-review-video" />
       <button className="floating-review-toggle" type="button" onClick={openFloatingReview} aria-haspopup="dialog" aria-label="Open client review video">
         <Play size={18} fill="currentColor" aria-hidden="true" />
       </button>
       <span className="floating-review-label"><span /> REVIEW</span>
-      <button className="floating-review-close" type="button" aria-label="Close floating review" onClick={() => { floatingVideoRef.current?.pause(); setFloatingReviewVisible(false) }}><X size={14} aria-hidden="true" /></button>
+      <button className="floating-review-close" type="button" aria-label="Close floating review" onClick={() => setFloatingReviewVisible(false)}><X size={14} aria-hidden="true" /></button>
     </aside>}
-    <dialog ref={reviewDialogRef} className="review-dialog" aria-label="Team 3 Associates client review" onClose={() => { popupVideoRef.current?.pause(); document.body.style.overflow = '' }} onClick={event => { if (event.target === event.currentTarget) closeFloatingReview() }}>
-      <div className="review-dialog-player">
-        <video ref={popupVideoRef} id="popup-review-video" poster={mediaUrl('/media-previews/review-video.jpg')} onClick={togglePopupPlayback} playsInline preload="none" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team 3 Associates reviews HYNOX">
-          <source src={mediaUrl('/review-video.mp4#t=0.1')} type="video/mp4" />
+    <dialog ref={reviewDialogRef} className="review-dialog" aria-label="Team 3 Associates client review" onClose={() => { popupVideoRef.current?.pause(); setPopupPlaying(false); setReviewDialogOpen(false); document.body.style.overflow = '' }} onClick={event => { if (event.target === event.currentTarget) closeFloatingReview() }}>
+      {reviewDialogOpen && <div className="review-dialog-player">
+        <video ref={popupVideoRef} id="popup-review-video" poster={mediaUrl('/media-previews/review-video.jpg')} onClick={togglePopupPlayback} autoPlay playsInline preload="metadata" onPlay={() => setPopupPlaying(true)} onPause={() => setPopupPlaying(false)} onEnded={() => setPopupPlaying(false)} aria-label="Prabhakar S of Team 3 Associates reviews HYNOX">
+          <source src={mediaUrl('/review-video.mp4')} type="video/mp4" />
         </video>
         <button hidden={popupPlaying} className="review-playback" type="button" onClick={togglePopupPlayback} aria-controls="popup-review-video" aria-label={popupPlaying ? 'Pause review' : 'Play review'}>
           <Play size={24} fill="currentColor" aria-hidden="true" />
         </button>
         <button className="review-dialog-close" type="button" onClick={closeFloatingReview} aria-label="Close review video"><X size={22} /></button>
-      </div>
+      </div>}
     </dialog>
   </>
 }

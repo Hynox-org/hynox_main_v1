@@ -22,7 +22,7 @@ export default function BlogPage() {
       <div>
         <p className="blog-results" role="status">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}{topic !== 'All' ? ` in ${topic}` : ''}</p>
         <div className="blog-grid">{filtered.slice((page - 1) * 6, page * 6).map(post => <article className="blog-card" key={post.slug}>
-          <Link className="blog-card-image" href={articleUrl(post.slug)} aria-label={`Read ${post.title}`}><img src={post.image} alt={post.title} loading="lazy" /></Link>
+          <Link className="blog-card-image" href={articleUrl(post.slug)} aria-label={`Read ${post.title}`}><img src={post.image} alt={post.title} loading="lazy" decoding="async" /></Link>
           <Link className="blog-card-topic" href={articleUrl(post.slug)}>{post.category}</Link>
           <div className="blog-meta"><time dateTime={post.date}>{dateLabel(post.date)}</time><span>{readingMinutes(post.slug)} min read</span></div>
           <h3><Link href={articleUrl(post.slug)}>{post.title}</Link></h3>

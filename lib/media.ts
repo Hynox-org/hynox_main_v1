@@ -13,3 +13,13 @@ export function mediaUrl(path: string): string {
   const cleanPath = path.replace(/^\/+/, '')
   return base ? `${base}/${cleanPath}` : `/${cleanPath}`
 }
+
+/** Returns the origin of the configured media host for preconnect hints, or null if relative/invalid. */
+export function mediaOrigin(): string | null {
+  const base = (process.env.NEXT_PUBLIC_MEDIA_BASE_URL || DEFAULT_MEDIA_BASE_URL).trim()
+  try {
+    return /^https?:\/\//i.test(base) ? new URL(base).origin : null
+  } catch {
+    return null
+  }
+}

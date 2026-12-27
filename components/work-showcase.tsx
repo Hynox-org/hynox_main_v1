@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Play, X } from 'lucide-react'
 import { workItems, technologyCategories, creativeCategories, type WorkItem } from '@/lib/work-items'
@@ -24,7 +25,7 @@ export default function WorkShowcase() {
       <div className="work-category-filters" aria-label={`${title} categories`}>{['All', ...categories].map(category => <button type="button" key={category} aria-pressed={active === category} onClick={() => setActive(category)}>{category}</button>)}</div>
       <p className="work-results" role="status">{items.length} {items.length === 1 ? 'project' : 'projects'}{active !== 'All' ? ` · ${active}` : ''}</p>
       <div className="work-gallery">{items.map(item => <article className={`work-item work-item-${item.kind}`} key={item.id}>
-        <button type="button" className="work-item-preview" onClick={() => openPreview(item)} aria-label={`Preview ${item.title}`}><img src={item.image} alt={item.title} loading="lazy" />{item.kind === 'video' && <span className="work-item-play"><Play size={22} fill="currentColor" aria-hidden="true" /></span>}</button>
+        <button type="button" className="work-item-preview" onClick={() => openPreview(item)} aria-label={`Preview ${item.title}`}><Image src={item.image} alt={item.title} fill sizes="(max-width:620px) 92vw, (max-width:1024px) 46vw, 31vw" loading="lazy" />{item.kind === 'video' && <span className="work-item-play"><Play size={22} fill="currentColor" aria-hidden="true" /></span>}</button>
         {active !== 'Videography' && <div className="work-item-info"><h3><button type="button" onClick={() => openPreview(item)}>{item.title}</button></h3><p>{item.categories.join(' · ')}</p>{item.caseSlug && <Link href={`/case-studies/${item.caseSlug}`}>Read case study</Link>}</div>}
       </article>)}</div>
       {items.length === 0 && <div className="work-empty"><h3>{active}</h3><p>Work samples will be added here soon.</p><Link href="/contact">Discuss a photography project</Link></div>}

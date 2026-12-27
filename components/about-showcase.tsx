@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight, Plus, Minus, X, Play, Pause } from 'lucide-react'
@@ -33,11 +33,45 @@ function ShowcaseVideo({ src, label, className = '' }: { src: string; label: str
   const cleanPath = src.replace(/^\/+/, '')
   const poster = mediaUrl(`/media-previews/${cleanPath.replace(/\.mp4$/i, '.jpg')}`)
   const videoSrc = mediaUrl(src)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const thumbnailRef = useRef<HTMLVideoElement>(null)
   const filmRef = useRef<HTMLVideoElement>(null)
+  const [inView, setInView] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  const [dialogOpen, setDialogOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [ratio, setRatio] = useState(16 / 9)
+
+  useEffect(() => {
+    const el = triggerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true)
+      setLoaded(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting)
+        if (entry.isIntersecting) setLoaded(true)
+      },
+      { rootMargin: '200px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const thumb = thumbnailRef.current
+    if (!thumb || !loaded) return
+    if (inView && !dialogOpen) {
+      thumb.muted = true
+      thumb.volume = 0
+      void thumb.play().catch(() => {})
+    } else {
+      thumb.pause()
+    }
+  }, [inView, loaded, dialogOpen])
 
   function keepSilent(event: React.SyntheticEvent<HTMLVideoElement>) {
     event.currentTarget.muted = true
@@ -46,14 +80,8 @@ function ShowcaseVideo({ src, label, className = '' }: { src: string; label: str
 
   function openFilm() {
     thumbnailRef.current?.pause()
+    setDialogOpen(true)
     dialogRef.current?.showModal()
-    const film = filmRef.current
-    if (film) {
-      film.muted = true
-      film.volume = 0
-      film.currentTime = 0
-      void film.play().catch(() => setPlaying(false))
-    }
   }
 
   function closeFilm() { dialogRef.current?.close() }
@@ -65,16 +93,18 @@ function ShowcaseVideo({ src, label, className = '' }: { src: string; label: str
   }
 
   return <>
-    <button type="button" className={`about-sample about-video ${className}`} onClick={openFilm} aria-label={`Open ${label} in a larger player`}>
-      <video ref={thumbnailRef} src={videoSrc} poster={poster} autoPlay muted loop playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
+    <button ref={triggerRef} type="button" className={`about-sample about-video ${className}`} onClick={openFilm} aria-label={`Open ${label} in a larger player`}>
+      <video ref={thumbnailRef} src={loaded ? videoSrc : undefined} poster={poster} muted loop playsInline preload={loaded ? 'metadata' : 'none'} onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); if (event.currentTarget.videoWidth && event.currentTarget.videoHeight) setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} aria-hidden="true" />
       <span className="about-video-control"><Play size={25} fill="currentColor" /></span>
     </button>
-    <dialog ref={dialogRef} className="about-film-dialog" aria-label={label} onClick={event => { if (event.target === event.currentTarget) closeFilm() }} onClose={() => { filmRef.current?.pause(); void thumbnailRef.current?.play().catch(() => {}) }}>
-      <button type="button" className="about-film-close" aria-label="Close video" onClick={closeFilm}><X size={24} /></button>
-      <div className="about-film-frame" style={{ aspectRatio: ratio, width: `min(90vw, ${82 * ratio}dvh, 1200px)` }}>
-        <video ref={filmRef} src={videoSrc} poster={poster} muted playsInline preload="none" onVolumeChange={keepSilent} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
-        <button type="button" className="about-film-toggle" onClick={toggleFilm} aria-label={playing ? `Pause ${label}` : `Play ${label}`}><span className="about-video-control">{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}</span></button>
-      </div>
+    <dialog ref={dialogRef} className="about-film-dialog" aria-label={label} onClick={event => { if (event.target === event.currentTarget) closeFilm() }} onClose={() => { filmRef.current?.pause(); setPlaying(false); setDialogOpen(false) }}>
+      {dialogOpen && <>
+        <button type="button" className="about-film-close" aria-label="Close video" onClick={closeFilm}><X size={24} /></button>
+        <div className="about-film-frame" style={{ aspectRatio: ratio, width: `min(90vw, ${82 * ratio}dvh, 1200px)` }}>
+          <video ref={filmRef} src={videoSrc} poster={poster} muted autoPlay playsInline preload="metadata" onVolumeChange={keepSilent} onLoadedMetadata={event => { keepSilent(event); if (event.currentTarget.videoWidth && event.currentTarget.videoHeight) setRatio(event.currentTarget.videoWidth / event.currentTarget.videoHeight) }} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
+          <button type="button" className="about-film-toggle" onClick={toggleFilm} aria-label={playing ? `Pause ${label}` : `Play ${label}`}><span className="about-video-control">{playing ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}</span></button>
+        </div>
+      </>}
     </dialog>
   </>
 }

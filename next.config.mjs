@@ -11,6 +11,14 @@ const nextConfig = {
         hostname: 'cyfiomuqbmgdoajjlxkx.supabase.co',
         pathname: '/storage/v1/object/public/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.shopify.com',
+      },
     ],
   },
 }

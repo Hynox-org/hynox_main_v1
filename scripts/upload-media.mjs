@@ -115,7 +115,7 @@ async function uploadObject({ supabaseUrl, serviceRoleKey, bucket, objectPath, f
       Authorization: `Bearer ${serviceRoleKey}`,
       apikey: serviceRoleKey,
       'Content-Type': contentType,
-      'cache-control': 'max-age=31536000',
+      'cache-control': 'public, max-age=31536000, immutable',
       'x-upsert': 'true',
     },
     body,

@@ -29,7 +29,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <header className="article-heading"><span className="eyebrow">{post.category}</span><h1>{post.title}</h1><div className="blog-meta"><time dateTime={post.date}>{dateLabel(post.date)}</time><span>{readingMinutes(post.slug)} min read</span><span>By HYNOX</span></div></header>
     <div className="article-reading-layout">
       <div className="article-main">
-        <figure className="article-feature-image"><img src={post.image} alt={post.title} fetchPriority="high" /><figcaption>{post.title}</figcaption></figure>
+        <figure className="article-feature-image"><img src={post.image} alt={post.title} fetchPriority="high" decoding="async" /><figcaption>{post.title}</figcaption></figure>
         <aside className="article-quick-answer"><h2>Quick answer</h2><p>{sections[0].text}</p></aside>
         <p className="article-lead">{post.excerpt} This guide breaks the subject into practical decisions your team can use to plan its next step.</p>
         <section className="article-challenge"><h2>The challenge</h2><p>Choosing an approach to {post.category.toLowerCase()} can be difficult when requirements, costs and responsibilities are unclear. Start with the business task you need to improve, then evaluate the options against that task.</p></section>
@@ -46,9 +46,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       <aside className="article-sidebar" aria-label="Article resources">
         <nav className="article-toc" aria-label="Table of contents"><h2>Table of contents</h2><ol>{sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>)}<li><a href="#benefits">Our approach &amp; benefits</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#faqs">FAQs</a></li></ol></nav>
-        <section className="article-side-project"><h2>Let&apos;s build your next idea.</h2><p>Technology and creative thinking, shaped around your business.</p><Link href="/contact">Start a project</Link><img src={post.image} alt={post.title} /></section>
+        <section className="article-side-project"><h2>Let&apos;s build your next idea.</h2><p>Technology and creative thinking, shaped around your business.</p><Link href="/contact">Start a project</Link><img src={post.image} alt={post.title} loading="lazy" decoding="async" /></section>
         <ArticleShare />
-        <section className="article-side-related"><h2>Related articles</h2>{related.map(item => <Link href={`/blog/${item.slug}`} key={item.slug}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.title}</h3><time dateTime={item.date}>{dateLabel(item.date)}</time></div></Link>)}</section>
+        <section className="article-side-related"><h2>Related articles</h2>{related.map(item => <Link href={`/blog/${item.slug}`} key={item.slug}><img src={item.image} alt="" loading="lazy" decoding="async" /><div><h3>{item.title}</h3><time dateTime={item.date}>{dateLabel(item.date)}</time></div></Link>)}</section>
       </aside>
     </div>
     <section className="article-bottom-cta"><div><span className="eyebrow">YOUR NEXT CHAPTER</span><h2>Ready to move your business forward?</h2><p>Let&apos;s talk about your project and the right next step.</p></div><Link href="/contact">Talk to our team</Link></section>
